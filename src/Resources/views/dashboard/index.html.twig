@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{% block title %}Scheduler{% endblock %}</title>
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('danilovl.scheduler_ui.theme');
+                if (!theme) {
+                    theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.classList.toggle('dark', theme === 'dark');
+            } catch (e) {
+            }
+        })();
+    </script>
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+
+{% block body %}
+    <div id="app"
+         data-api-prefix="{{ apiPrefix }}"
+         data-csrf-token="{{ csrfToken }}"
+         data-config="{{ config|json_encode|e('html_attr') }}">
+        <noscript>Scheduler UI requires JavaScript.</noscript>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    {{ danilovl_scheduler_ui_assets() }}
+{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+.idea/
+.junie/memory
+.phpunit
+.phpunit.result.cache
+.phpunit.cache
+composer.lock
+/var/
+/vendor/
+/node_modules/
+/.env

@@ -1,0 +1,8 @@
+danilovl_scheduler_ui_api:
+  resource: '../../Controller/Api/SchedulerUiController.php'
+  type: attribute
+  prefix: '%danilovl_scheduler_ui.api_prefix%'
+
+danilovl_scheduler_ui_dashboard:
+  resource: '../../Controller/DashboardController.php'
+  type: attribute
