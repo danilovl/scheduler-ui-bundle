@@ -2,10 +2,10 @@
   "entrypoints": {
     "scheduler_ui": {
       "css": [
-        "/bundles/schedulerui/build/scheduler_ui.9957db59.css"
+        "/bundles/schedulerui/build/scheduler_ui.8f0cf926.css"
       ],
       "js": [
-        "/bundles/schedulerui/build/scheduler_ui.2c9c9d1a.js"
+        "/bundles/schedulerui/build/scheduler_ui.a927b6fd.js"
       ]
     }
   }
