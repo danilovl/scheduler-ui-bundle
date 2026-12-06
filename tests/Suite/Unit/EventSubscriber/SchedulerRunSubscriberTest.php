@@ -11,6 +11,8 @@ use Danilovl\SchedulerUiBundle\Messenger\ManualRunStamp;
 use Danilovl\SchedulerUiBundle\Service\{
     ConfigurationProvider,
     RunHistoryStorage,
+    RunInterrupter,
+    ScheduleRegistry,
     TaskPauseStorage,
     WorkerHeartbeatStorage
 };
@@ -20,6 +22,7 @@ use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Clock\MockClock;
+use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Messenger\{
     Envelope,
     Worker,
@@ -55,7 +58,15 @@ class SchedulerRunSubscriberTest extends TestCase
         $this->runHistoryStorage = new RunHistoryStorage($cache, new ConfigurationProvider);
         $this->workerHeartbeatStorage = new WorkerHeartbeatStorage($cache);
         $taskPauseStorage = new TaskPauseStorage($cache);
-        $this->subscriber = new SchedulerRunSubscriber($this->runHistoryStorage, $this->workerHeartbeatStorage, $taskPauseStorage, $this->clock);
+        $scheduleRegistry = new ScheduleRegistry(new ServiceLocator([]), []);
+        $runInterrupter = new RunInterrupter($scheduleRegistry, $this->runHistoryStorage, $this->clock);
+        $this->subscriber = new SchedulerRunSubscriber(
+            runHistoryStorage: $this->runHistoryStorage,
+            workerHeartbeatStorage: $this->workerHeartbeatStorage,
+            taskPauseStorage: $taskPauseStorage,
+            runInterrupter: $runInterrupter,
+            clock: $this->clock
+        );
     }
 
     public function testScheduledRunIsRecorded(): void

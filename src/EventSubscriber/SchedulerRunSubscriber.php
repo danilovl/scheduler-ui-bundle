@@ -14,6 +14,7 @@ use Danilovl\SchedulerUiBundle\Messenger\ManualRunStamp;
 use Danilovl\SchedulerUiBundle\Service\{
     ManualRunner,
     RunHistoryStorage,
+    RunInterrupter,
     ScheduleOverviewProvider,
     TaskPauseStorage,
     WorkerHeartbeatStorage
@@ -53,6 +54,7 @@ final class SchedulerRunSubscriber implements EventSubscriberInterface, ResetInt
         private readonly RunHistoryStorage $runHistoryStorage,
         private readonly WorkerHeartbeatStorage $workerHeartbeatStorage,
         private readonly TaskPauseStorage $taskPauseStorage,
+        private readonly RunInterrupter $runInterrupter,
         private readonly ClockInterface $clock
     ) {}
 
@@ -135,7 +137,7 @@ final class SchedulerRunSubscriber implements EventSubscriberInterface, ResetInt
     {
         $transports = $event->getWorker()->getMetadata()->getTransportNames();
         $now = $this->clock->now();
-        $pid = getmypid();
+        $pid = $this->currentPid();
 
         foreach ($transports as $transport) {
             $isSchedulerTransport = $this->isSchedulerTransport($transport);
@@ -147,11 +149,12 @@ final class SchedulerRunSubscriber implements EventSubscriberInterface, ResetInt
                 transport: $transport,
                 startedAt: $now,
                 lastSeenAt: $now,
-                pid: $pid === false ? null : $pid
+                pid: $pid
             );
 
             $this->heartbeats[$transport] = $heartbeat;
             $this->workerHeartbeatStorage->save($heartbeat);
+            $this->runInterrupter->interruptOrphaned($transport, $heartbeat->pid);
         }
     }
 
@@ -203,7 +206,8 @@ final class SchedulerRunSubscriber implements EventSubscriberInterface, ResetInt
                 status: RunStatus::Running,
                 startedAt: $startedAt,
                 messageClass: $message::class,
-                transport: $receiverName
+                transport: $receiverName,
+                pid: $this->currentPid()
             );
         }
 
@@ -225,8 +229,16 @@ final class SchedulerRunSubscriber implements EventSubscriberInterface, ResetInt
             startedAt: $startedAt,
             scheduledAt: $context->triggeredAt,
             messageClass: $message::class,
-            transport: $receiverName
+            transport: $receiverName,
+            pid: $this->currentPid()
         );
+    }
+
+    private function currentPid(): ?int
+    {
+        $pid = getmypid();
+
+        return $pid === false ? null : $pid;
     }
 
     private function takePendingRun(Envelope $envelope): ?RunRecord

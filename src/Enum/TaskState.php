@@ -7,6 +7,7 @@ enum TaskState: string
     case Ok = 'ok';
     case Failed = 'failed';
     case Running = 'running';
+    case Stalled = 'stalled';
     case Queued = 'queued';
     case Overdue = 'overdue';
     case Never = 'never';

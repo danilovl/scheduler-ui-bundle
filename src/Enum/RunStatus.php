@@ -9,9 +9,15 @@ enum RunStatus: string
     case Success = 'success';
     case Failed = 'failed';
     case Skipped = 'skipped';
+    case Interrupted = 'interrupted';
 
     public function isFinished(): bool
     {
-        return $this === self::Success || $this === self::Failed || $this === self::Skipped;
+        return $this === self::Success || $this === self::Failed || $this === self::Skipped || $this === self::Interrupted;
+    }
+
+    public function isActive(): bool
+    {
+        return $this === self::Running || $this === self::Queued;
     }
 }

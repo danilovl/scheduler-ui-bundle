@@ -26,6 +26,7 @@ final readonly class TaskView
         public ?string $error = null,
         public bool $paused = false,
         public ?string $pausedAt = null,
-        public TaskStats $stats = new TaskStats
+        public TaskStats $stats = new TaskStats,
+        public bool $stalled = false
     ) {}
 }

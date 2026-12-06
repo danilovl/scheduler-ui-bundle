@@ -27,7 +27,8 @@ final readonly class RunRecord implements JsonSerializable
         public ?DateTimeImmutable $scheduledAt = null,
         public ?string $messageClass = null,
         public ?string $transport = null,
-        public ?string $error = null
+        public ?string $error = null,
+        public ?int $pid = null
     ) {}
 
     public function finish(
@@ -51,7 +52,26 @@ final readonly class RunRecord implements JsonSerializable
             scheduledAt: $this->scheduledAt,
             messageClass: $this->messageClass,
             transport: $this->transport,
-            error: $error
+            error: $error,
+            pid: $this->pid
+        );
+    }
+
+    public function interrupt(DateTimeImmutable $finishedAt, string $error): self
+    {
+        return new self(
+            id: $this->id,
+            scheduleName: $this->scheduleName,
+            taskId: $this->taskId,
+            source: $this->source,
+            status: RunStatus::Interrupted,
+            startedAt: $this->startedAt,
+            finishedAt: $finishedAt,
+            scheduledAt: $this->scheduledAt,
+            messageClass: $this->messageClass,
+            transport: $this->transport,
+            error: $error,
+            pid: $this->pid
         );
     }
 
@@ -69,7 +89,8 @@ final readonly class RunRecord implements JsonSerializable
             scheduledAt: $this->scheduledAt,
             messageClass: $this->messageClass,
             transport: $transport,
-            error: $this->error
+            error: $this->error,
+            pid: $this->pid
         );
     }
 
@@ -100,6 +121,7 @@ final readonly class RunRecord implements JsonSerializable
         $messageClass = $data['messageClass'] ?? null;
         $transport = $data['transport'] ?? null;
         $error = $data['error'] ?? null;
+        $pid = $data['pid'] ?? null;
 
         return new self(
             id: $id,
@@ -113,12 +135,13 @@ final readonly class RunRecord implements JsonSerializable
             scheduledAt: self::parseDate($data['scheduledAt'] ?? null),
             messageClass: is_string($messageClass) ? $messageClass : null,
             transport: is_string($transport) ? $transport : null,
-            error: is_string($error) ? $error : null
+            error: is_string($error) ? $error : null,
+            pid: is_int($pid) ? $pid : null
         );
     }
 
     /**
-     * @return array<string, string|float|null>
+     * @return array<string, string|float|int|null>
      */
     public function toArray(): array
     {
@@ -134,12 +157,13 @@ final readonly class RunRecord implements JsonSerializable
             'scheduledAt' => self::formatDate($this->scheduledAt),
             'messageClass' => $this->messageClass,
             'transport' => $this->transport,
-            'error' => $this->error
+            'error' => $this->error,
+            'pid' => $this->pid
         ];
     }
 
     /**
-     * @return array<string, string|float|null>
+     * @return array<string, string|float|int|null>
      */
     public function jsonSerialize(): array
     {

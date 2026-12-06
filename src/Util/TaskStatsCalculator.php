@@ -30,7 +30,7 @@ final class TaskStatsCalculator
                 $success++;
             }
 
-            if ($status === RunStatus::Failed) {
+            if ($status === RunStatus::Failed || $status === RunStatus::Interrupted) {
                 $failed++;
                 $lastFailure ??= $record;
             }

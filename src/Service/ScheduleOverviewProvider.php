@@ -14,6 +14,7 @@ use Danilovl\SchedulerUiBundle\DTO\{
     WorkerView
 };
 use Danilovl\SchedulerUiBundle\Enum\{
+    RunSource,
     RunStatus,
     TaskState,
     WorkerState
@@ -239,7 +240,15 @@ final readonly class ScheduleOverviewProvider
 
         $isOverdue = NextRunCalculator::isOverdue($expectedRunAt, $now, $this->configurationProvider->overdueTolerance);
         $overdue = $isOverdue && !$isPaused;
-        $state = $this->resolveState($lastRun, $overdue, $error, $nextRuns, $isPaused);
+        $isStalled = $this->isStalled($lastRun, $heartbeat);
+        $state = $this->resolveState(
+            lastRun: $lastRun,
+            overdue: $overdue,
+            error: $error,
+            nextRuns: $nextRuns,
+            isPaused: $isPaused,
+            isStalled: $isStalled
+        );
 
         $title = $this->resolveTitle($messages, $providerDescription);
         $formattedRuns = array_map(static fn (DateTimeImmutable $date): string => RunRecord::formatDate($date) ?? '', $nextRuns);
@@ -260,7 +269,8 @@ final readonly class ScheduleOverviewProvider
             error: $error,
             paused: $isPaused,
             pausedAt: RunRecord::formatDate($pause?->pausedAt),
-            stats: TaskStatsCalculator::calculate($history)
+            stats: TaskStatsCalculator::calculate($history),
+            stalled: $isStalled
         );
     }
 
@@ -294,13 +304,16 @@ final readonly class ScheduleOverviewProvider
         bool $overdue,
         ?string $error,
         array $nextRuns,
-        bool $isPaused
+        bool $isPaused,
+        bool $isStalled
     ): TaskState {
         if ($error !== null) {
             return TaskState::Error;
         }
 
-        if ($lastRun?->status === RunStatus::Running) {
+        $isRunning = $lastRun?->status === RunStatus::Running;
+
+        if ($isRunning && !$isStalled) {
             return TaskState::Running;
         }
 
@@ -308,11 +321,15 @@ final readonly class ScheduleOverviewProvider
             return TaskState::Paused;
         }
 
+        if ($isStalled) {
+            return TaskState::Stalled;
+        }
+
         if ($overdue) {
             return TaskState::Overdue;
         }
 
-        if ($lastRun?->status === RunStatus::Failed) {
+        if ($lastRun?->status === RunStatus::Failed || $lastRun?->status === RunStatus::Interrupted) {
             return TaskState::Failed;
         }
 
@@ -325,6 +342,28 @@ final readonly class ScheduleOverviewProvider
         }
 
         return $lastRun === null ? TaskState::Never : TaskState::Ok;
+    }
+
+    private function isStalled(?RunRecord $lastRun, ?WorkerHeartbeat $heartbeat): bool
+    {
+        if ($lastRun === null || $heartbeat === null || $lastRun->status !== RunStatus::Running) {
+            return false;
+        }
+
+        $isOtherTransport = $lastRun->transport !== null && $lastRun->transport !== $heartbeat->transport;
+        $isWebRun = $lastRun->pid === null && $lastRun->source === RunSource::Manual;
+
+        if ($isOtherTransport || $isWebRun) {
+            return false;
+        }
+
+        if ($heartbeat->stopped) {
+            return $heartbeat->lastSeenAt >= $lastRun->startedAt;
+        }
+
+        $isRestartedAfterRun = $heartbeat->startedAt > $lastRun->startedAt;
+
+        return $isRestartedAfterRun && $lastRun->pid !== $heartbeat->pid;
     }
 
     /**

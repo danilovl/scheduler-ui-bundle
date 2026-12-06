@@ -60,6 +60,36 @@ final readonly class RunHistoryStorage
         );
     }
 
+    public function find(
+        string $scheduleName,
+        string $taskId,
+        string $runId
+    ): ?RunRecord {
+        $records = $this->list($scheduleName, $taskId);
+
+        return array_find($records, static fn (RunRecord $record): bool => $record->id === $runId);
+    }
+
+    public function remove(
+        string $scheduleName,
+        string $taskId,
+        string $runId
+    ): bool {
+        $records = $this->list($scheduleName, $taskId);
+        $remaining = array_filter($records, static fn (RunRecord $record): bool => $record->id !== $runId);
+
+        $remainingCount = count($remaining);
+        $recordsCount = count($records);
+
+        if ($remainingCount === $recordsCount) {
+            return false;
+        }
+
+        $this->store($scheduleName, $taskId, $remaining);
+
+        return true;
+    }
+
     public function save(RunRecord $record): void
     {
         $records = $this->list($record->scheduleName, $record->taskId);
@@ -69,13 +99,7 @@ final readonly class RunHistoryStorage
         usort($records, static fn (RunRecord $a, RunRecord $b): int => $b->startedAt <=> $a->startedAt);
         $records = array_slice($records, 0, $this->configurationProvider->historySize);
 
-        $rows = array_map(static fn (RunRecord $item): array => $item->toArray(), $records);
-
-        $key = $this->getKey($record->scheduleName, $record->taskId);
-        $item = $this->cache->getItem($key);
-        $item->set($rows);
-
-        $this->cache->save($item);
+        $this->store($record->scheduleName, $record->taskId, $records);
     }
 
     public function clear(string $scheduleName, string $taskId): void
@@ -83,6 +107,24 @@ final readonly class RunHistoryStorage
         $key = $this->getKey($scheduleName, $taskId);
 
         $this->cache->deleteItem($key);
+    }
+
+    /**
+     * @param array<RunRecord> $records
+     */
+    private function store(
+        string $scheduleName,
+        string $taskId,
+        array $records
+    ): void {
+        $rows = array_map(static fn (RunRecord $item): array => $item->toArray(), $records);
+        $rows = array_values($rows);
+
+        $key = $this->getKey($scheduleName, $taskId);
+        $item = $this->cache->getItem($key);
+        $item->set($rows);
+
+        $this->cache->save($item);
     }
 
     private function getKey(string $scheduleName, string $taskId): string

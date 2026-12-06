@@ -4,10 +4,12 @@ namespace Danilovl\SchedulerUiBundle\Controller\Api;
 
 use Danilovl\SchedulerUiBundle\Action\Api\{
     ClearHistoryAction,
+    DeleteRunAction,
     GetActivityAction,
     GetConfigAction,
     GetHistoryAction,
     GetSchedulesAction,
+    InterruptRunAction,
     PauseTaskAction,
     RunTaskAction
 };
@@ -25,6 +27,8 @@ final readonly class SchedulerUiController
 
     private const string TASK_REQUIREMENT = '[^/]+';
 
+    private const string RUN_REQUIREMENT = '[^/]+';
+
     public function __construct(
         private GetConfigAction $getConfigAction,
         private GetSchedulesAction $getSchedulesAction,
@@ -32,7 +36,9 @@ final readonly class SchedulerUiController
         private RunTaskAction $runTaskAction,
         private ClearHistoryAction $clearHistoryAction,
         private PauseTaskAction $pauseTaskAction,
-        private GetActivityAction $getActivityAction
+        private GetActivityAction $getActivityAction,
+        private InterruptRunAction $interruptRunAction,
+        private DeleteRunAction $deleteRunAction
     ) {}
 
     #[Route(
@@ -78,6 +84,44 @@ final readonly class SchedulerUiController
         string $task
     ): JsonResponse {
         return $this->clearHistoryAction->__invoke($request, $schedule, $task);
+    }
+
+    #[Route(
+        path: '/schedules/{schedule}/tasks/{task}/history/{run}/interrupt',
+        name: 'danilovl_scheduler_ui_api_run_interrupt',
+        requirements: [
+            'schedule' => self::SCHEDULE_REQUIREMENT,
+            'task' => self::TASK_REQUIREMENT,
+            'run' => self::RUN_REQUIREMENT
+        ],
+        methods: [Request::METHOD_POST]
+    )]
+    public function interruptRun(
+        Request $request,
+        string $schedule,
+        string $task,
+        string $run
+    ): JsonResponse {
+        return $this->interruptRunAction->__invoke($request, $schedule, $task, $run);
+    }
+
+    #[Route(
+        path: '/schedules/{schedule}/tasks/{task}/history/{run}',
+        name: 'danilovl_scheduler_ui_api_run_delete',
+        requirements: [
+            'schedule' => self::SCHEDULE_REQUIREMENT,
+            'task' => self::TASK_REQUIREMENT,
+            'run' => self::RUN_REQUIREMENT
+        ],
+        methods: [Request::METHOD_DELETE]
+    )]
+    public function deleteRun(
+        Request $request,
+        string $schedule,
+        string $task,
+        string $run
+    ): JsonResponse {
+        return $this->deleteRunAction->__invoke($request, $schedule, $task, $run);
     }
 
     #[Route(
