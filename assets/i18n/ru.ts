@@ -198,4 +198,20 @@ export const ru: TranslationMessages = {
   collapseHint: 'или нажмите Esc',
   expandAll: 'Развернуть всё',
   collapseAll: 'Свернуть всё',
+  stateStalled: 'Завис',
+  statusInterrupted: 'Прерван',
+  stalledHint:
+    'Последний запуск всё ещё отмечен как выполняющийся, но его воркер остановился или перезапустился. Сам он не завершится.',
+  markInterrupted: 'Отметить как прерванный',
+  deleteRun: 'Удалить запуск',
+  confirmInterruptTitle: 'Отметить запуск как прерванный?',
+  confirmInterruptMessage:
+    'Запуск {task}, начатый {time}, будет отмечен как прерванный. Используйте, если воркер упал и запуск уже не завершится.',
+  confirmDeleteRunTitle: 'Удалить этот запуск?',
+  confirmDeleteRunMessage: 'Запуск {task}, начатый {time}, будет удалён из истории.',
+  runInterrupted: 'Запуск отмечен как прерванный',
+  runDeleted: 'Запуск удалён',
+  runNotFound: 'Запуск больше не существует',
+  runAlreadyFinished: 'Запуск уже завершён',
+  delete: 'Удалить',
 }

@@ -199,4 +199,20 @@ export const ja: TranslationMessages = {
   collapseHint: 'または Esc キー',
   expandAll: 'すべて展開',
   collapseAll: 'すべて折りたたむ',
+  stateStalled: '停止状態',
+  statusInterrupted: '中断',
+  stalledHint:
+    '最後の実行はまだ実行中と表示されていますが、ワーカーが停止または再起動しました。この実行は自動的には終了しません。',
+  markInterrupted: '中断としてマーク',
+  deleteRun: '実行を削除',
+  confirmInterruptTitle: '実行を中断としてマークしますか？',
+  confirmInterruptMessage:
+    '{time} に開始された {task} の実行は中断としてマークされます。ワーカーが落ちて実行が終わらない場合に使用します。',
+  confirmDeleteRunTitle: 'この実行を削除しますか？',
+  confirmDeleteRunMessage: '{time} に開始された {task} の実行は履歴から削除されます。',
+  runInterrupted: '実行を中断としてマークしました',
+  runDeleted: '実行を削除しました',
+  runNotFound: 'この実行はもう存在しません',
+  runAlreadyFinished: 'この実行はすでに終了しています',
+  delete: '削除',
 }

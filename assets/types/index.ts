@@ -1,6 +1,7 @@
-export type TaskState = 'ok' | 'failed' | 'running' | 'queued' | 'overdue' | 'never' | 'finished' | 'error' | 'paused'
+export type TaskState =
+  'ok' | 'failed' | 'running' | 'queued' | 'overdue' | 'never' | 'finished' | 'error' | 'paused' | 'stalled'
 
-export type RunStatus = 'running' | 'queued' | 'success' | 'failed' | 'skipped'
+export type RunStatus = 'running' | 'queued' | 'success' | 'failed' | 'skipped' | 'interrupted'
 
 export type RunSource = 'scheduler' | 'manual'
 
@@ -33,6 +34,7 @@ export interface RunRecord {
   messageClass: string | null
   transport: string | null
   error: string | null
+  pid: number | null
 }
 
 export interface Trigger {
@@ -90,6 +92,7 @@ export interface Task {
   paused: boolean
   pausedAt: string | null
   stats: TaskStats
+  stalled: boolean
 }
 
 export interface Worker {

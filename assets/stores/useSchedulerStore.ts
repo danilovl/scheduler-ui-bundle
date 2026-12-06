@@ -31,6 +31,7 @@ export const STATE_ORDER: TaskState[] = [
   'failed',
   'overdue',
   'error',
+  'stalled',
   'running',
   'queued',
   'paused',
@@ -39,7 +40,7 @@ export const STATE_ORDER: TaskState[] = [
   'finished',
 ]
 
-export const PROBLEM_STATES: TaskState[] = ['failed', 'overdue', 'error']
+export const PROBLEM_STATES: TaskState[] = ['failed', 'overdue', 'error', 'stalled']
 
 export const ACTIVITY_HOURS: number[] = [1, 6, 24, 72, 168]
 export const MAX_ACTIVITY_HOURS = 168
@@ -614,6 +615,30 @@ export const useSchedulerStore = defineStore('scheduler', () => {
     }
   }
 
+  async function interruptRun(task: Task, record: RunRecord): Promise<void> {
+    try {
+      await api.interruptRun(task.scheduleName, task.id, record.id)
+      toast.success(t('runInterrupted'))
+    } catch (error) {
+      toast.error(translateError(api.getErrorKey(error)))
+    }
+
+    await load(true)
+    await loadHistory(task.scheduleName, task.id, true)
+  }
+
+  async function deleteRun(task: Task, record: RunRecord): Promise<void> {
+    try {
+      await api.deleteRun(task.scheduleName, task.id, record.id)
+      toast.success(t('runDeleted'))
+    } catch (error) {
+      toast.error(translateError(api.getErrorKey(error)))
+    }
+
+    await load(true)
+    await loadHistory(task.scheduleName, task.id, true)
+  }
+
   function setSort(key: SortKey): void {
     if (sortKey.value === key && key !== 'default') {
       sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc'
@@ -707,6 +732,8 @@ export const useSchedulerStore = defineStore('scheduler', () => {
     run,
     togglePause,
     clearTaskHistory,
+    interruptRun,
+    deleteRun,
     setSort,
     resetFilters,
   }

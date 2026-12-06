@@ -94,14 +94,15 @@
         <button
           v-if="store.config.allowPause"
           type="button"
-          :class="['btn', 'btn-ghost', 'btn-icon', 'btn-sm', { active: task.paused }]"
+          :class="['btn', 'btn-sm', task.paused ? 'btn-secondary' : ['btn-ghost', 'btn-icon'], { active: task.paused }]"
           :disabled="isPausing"
           :title="task.paused ? t('resume') : t('pause')"
           :aria-pressed="task.paused"
           @click.stop="confirmPause"
         >
-          <Icon name="pause" :size="14" />
-          <span class="sr-only">{{ task.paused ? t('resume') : t('pause') }}</span>
+          <Icon :name="task.paused ? 'play' : 'pause'" :size="14" />
+          <span v-if="task.paused" class="hide-narrow">{{ t('resume') }}</span>
+          <span v-else class="sr-only">{{ t('pause') }}</span>
         </button>
         <button
           type="button"
@@ -120,6 +121,14 @@
     <div v-if="task.error" class="task-error">
       <Icon name="alert" :size="14" />
       <span class="mono">{{ task.error }}</span>
+    </div>
+
+    <div v-if="stalledRun" class="task-stalled-hint">
+      <Icon name="alert" :size="14" />
+      <span>{{ t('stalledHint') }}</span>
+      <button type="button" class="btn btn-secondary btn-xs" @click.stop="confirmInterrupt">
+        {{ t('markInterrupted') }}
+      </button>
     </div>
 
     <TaskDetails v-if="isExpanded" :id="detailsId" :task="task" />
@@ -160,6 +169,10 @@ const isRunning = computed(() => {
 
 const isPausing = computed(() => {
   return store.isPausing(props.task)
+})
+
+const stalledRun = computed(() => {
+  return props.task.stalled ? props.task.lastRun : null
 })
 
 const primaryMessage = computed(() => {
@@ -206,6 +219,28 @@ async function confirmRun(): Promise<void> {
 
   if (confirmed) {
     await store.run(props.task)
+  }
+}
+
+async function confirmInterrupt(): Promise<void> {
+  const record = stalledRun.value
+  if (!record) {
+    return
+  }
+
+  const confirmed = await modal.confirm({
+    title: t('confirmInterruptTitle'),
+    message: t('confirmInterruptMessage', {
+      task: props.task.title,
+      time: formatDateTime(record.startedAt, currentLocale.value),
+    }),
+    confirmText: t('markInterrupted'),
+    cancelText: t('cancel'),
+    type: 'danger',
+  })
+
+  if (confirmed) {
+    await store.interruptRun(props.task, record)
   }
 }
 

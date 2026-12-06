@@ -23,6 +23,7 @@ const STATES: StateFilter[] = [
   'finished',
   'error',
   'paused',
+  'stalled',
 ]
 const VIEWS: ViewMode[] = ['grouped', 'table']
 const SORTS: SortKey[] = ['default', 'name', 'status', 'nextRun', 'lastRun', 'duration', 'successRate']

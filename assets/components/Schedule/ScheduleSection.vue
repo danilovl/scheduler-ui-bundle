@@ -86,7 +86,7 @@ const hasOverdue = computed(() => {
   })
 })
 
-const SUMMARY_STATES: TaskState[] = ['error', 'failed', 'overdue', 'running', 'paused']
+const SUMMARY_STATES: TaskState[] = ['error', 'failed', 'stalled', 'overdue', 'running', 'paused']
 
 const isCollapsed = computed(() => {
   return !store.hasFilters && store.isScheduleCollapsed(props.schedule.name)

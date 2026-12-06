@@ -198,4 +198,20 @@ export const ar: TranslationMessages = {
   collapseHint: 'أو اضغط Esc',
   expandAll: 'توسيع الكل',
   collapseAll: 'طي الكل',
+  stateStalled: 'متوقفة',
+  statusInterrupted: 'مقطوعة',
+  stalledHint:
+    'لا يزال آخر تشغيل معلّمًا كقيد التنفيذ، لكن العامل الخاص به توقف أو أُعيد تشغيله. لن ينتهي التشغيل من تلقاء نفسه.',
+  markInterrupted: 'تعليم كمقطوع',
+  deleteRun: 'حذف التشغيل',
+  confirmInterruptTitle: 'تعليم التشغيل كمقطوع؟',
+  confirmInterruptMessage:
+    'سيتم تعليم تشغيل {task} الذي بدأ في {time} كمقطوع. استخدم ذلك عندما يتعطل العامل ولن ينتهي التشغيل أبدًا.',
+  confirmDeleteRunTitle: 'حذف هذا التشغيل؟',
+  confirmDeleteRunMessage: 'سيتم حذف تشغيل {task} الذي بدأ في {time} من السجل.',
+  runInterrupted: 'تم تعليم التشغيل كمقطوع',
+  runDeleted: 'تم حذف التشغيل',
+  runNotFound: 'التشغيل لم يعد موجودًا',
+  runAlreadyFinished: 'التشغيل انتهى بالفعل',
+  delete: 'حذف',
 }

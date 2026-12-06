@@ -709,7 +709,8 @@ select {
   background: var(--danger-dot);
 }
 
-.filter-chip-overdue .filter-dot {
+.filter-chip-overdue .filter-dot,
+.filter-chip-stalled .filter-dot {
   background: var(--warning-dot);
 }
 
@@ -988,7 +989,8 @@ select {
   box-shadow: inset 2px 0 0 var(--danger-dot);
 }
 
-.task-overdue {
+.task-overdue,
+.task-stalled {
   box-shadow: inset 2px 0 0 var(--warning-dot);
 }
 
@@ -1056,6 +1058,27 @@ select {
   font-size: 12px;
 }
 
+.task-stalled-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px 10px;
+  color: var(--warning);
+  font-size: 12px;
+}
+
+.task-stalled-hint .btn {
+  margin-inline-start: auto;
+}
+
+.history-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  white-space: nowrap;
+}
+
 .run-strip {
   display: flex;
   gap: 2px;
@@ -1075,7 +1098,8 @@ select {
   background: var(--success-dot);
 }
 
-.run-strip-failed {
+.run-strip-failed,
+.run-strip-interrupted {
   background: var(--danger-dot);
 }
 

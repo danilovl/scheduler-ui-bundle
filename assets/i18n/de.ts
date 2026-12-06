@@ -202,4 +202,20 @@ export const de: TranslationMessages = {
   collapseHint: 'oder Esc drücken',
   expandAll: 'Alle aufklappen',
   collapseAll: 'Alle zuklappen',
+  stateStalled: 'Hängt',
+  statusInterrupted: 'Abgebrochen',
+  stalledHint:
+    'Der letzte Lauf ist noch als laufend markiert, aber sein Worker wurde gestoppt oder neu gestartet. Der Lauf wird nicht von selbst beendet.',
+  markInterrupted: 'Als abgebrochen markieren',
+  deleteRun: 'Lauf löschen',
+  confirmInterruptTitle: 'Lauf als abgebrochen markieren?',
+  confirmInterruptMessage:
+    'Der Lauf von {task}, gestartet um {time}, wird als abgebrochen markiert. Verwenden Sie dies, wenn der Worker abgestürzt ist und der Lauf nie endet.',
+  confirmDeleteRunTitle: 'Diesen Lauf löschen?',
+  confirmDeleteRunMessage: 'Der Lauf von {task}, gestartet um {time}, wird aus dem Verlauf entfernt.',
+  runInterrupted: 'Lauf als abgebrochen markiert',
+  runDeleted: 'Lauf gelöscht',
+  runNotFound: 'Der Lauf existiert nicht mehr',
+  runAlreadyFinished: 'Der Lauf ist bereits beendet',
+  delete: 'Löschen',
 }

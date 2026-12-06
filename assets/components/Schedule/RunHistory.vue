@@ -46,6 +46,7 @@
             <th scope="col">{{ t('scheduledFor') }}</th>
             <th scope="col">{{ t('duration') }}</th>
             <th scope="col">{{ t('error') }}</th>
+            <th scope="col" class="align-end">{{ t('actions') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -65,6 +66,29 @@
               <code v-if="record.error" class="mono error-text" :title="record.error">{{ record.error }}</code>
               <span v-else class="text-muted">—</span>
             </td>
+            <td>
+              <div class="history-actions">
+                <button
+                  v-if="isActive(record)"
+                  type="button"
+                  class="btn btn-secondary btn-xs"
+                  :title="t('markInterrupted')"
+                  @click="confirmInterrupt(record)"
+                >
+                  <Icon name="alert" :size="12" />
+                  {{ t('markInterrupted') }}
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-xs btn-danger-text"
+                  :title="t('deleteRun')"
+                  @click="confirmDelete(record)"
+                >
+                  <Icon name="trash" :size="12" />
+                  <span class="sr-only">{{ t('deleteRun') }}</span>
+                </button>
+              </div>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -81,7 +105,7 @@ import { taskKey, useSchedulerStore } from '@/stores/useSchedulerStore'
 import { useModalStore } from '@/stores/useModalStore'
 import { useI18n } from '@/i18n/useI18n'
 import { formatDateTime, formatMilliseconds } from '@/utils/format'
-import type { Task } from '@/types'
+import type { RunRecord, Task } from '@/types'
 
 const props = defineProps<{ task: Task }>()
 const store = useSchedulerStore()
@@ -103,6 +127,44 @@ const loaded = computed(() => {
 const loading = computed(() => {
   return store.historyLoading.has(key.value)
 })
+
+function isActive(record: RunRecord): boolean {
+  return record.status === 'running' || record.status === 'queued'
+}
+
+async function confirmInterrupt(record: RunRecord): Promise<void> {
+  const confirmed = await modal.confirm({
+    title: t('confirmInterruptTitle'),
+    message: t('confirmInterruptMessage', {
+      task: props.task.title,
+      time: formatDateTime(record.startedAt, currentLocale.value),
+    }),
+    confirmText: t('markInterrupted'),
+    cancelText: t('cancel'),
+    type: 'danger',
+  })
+
+  if (confirmed) {
+    await store.interruptRun(props.task, record)
+  }
+}
+
+async function confirmDelete(record: RunRecord): Promise<void> {
+  const confirmed = await modal.confirm({
+    title: t('confirmDeleteRunTitle'),
+    message: t('confirmDeleteRunMessage', {
+      task: props.task.title,
+      time: formatDateTime(record.startedAt, currentLocale.value),
+    }),
+    confirmText: t('delete'),
+    cancelText: t('cancel'),
+    type: 'danger',
+  })
+
+  if (confirmed) {
+    await store.deleteRun(props.task, record)
+  }
+}
 
 async function confirmClear(): Promise<void> {
   const confirmed = await modal.confirm({

@@ -11,6 +11,7 @@ export const TASK_LABELS: Record<TaskState, TranslationKey> = {
   finished: 'stateFinished',
   error: 'stateError',
   paused: 'statePaused',
+  stalled: 'stateStalled',
 }
 
 export const RUN_LABELS: Record<RunStatus, TranslationKey> = {
@@ -19,6 +20,7 @@ export const RUN_LABELS: Record<RunStatus, TranslationKey> = {
   running: 'statusRunning',
   queued: 'statusQueued',
   skipped: 'statusSkipped',
+  interrupted: 'statusInterrupted',
 }
 
 export const STATUS_VARIANTS: Record<TaskState | RunStatus, string> = {
@@ -33,4 +35,6 @@ export const STATUS_VARIANTS: Record<TaskState | RunStatus, string> = {
   finished: 'muted',
   paused: 'muted',
   skipped: 'muted',
+  stalled: 'warning',
+  interrupted: 'danger',
 }

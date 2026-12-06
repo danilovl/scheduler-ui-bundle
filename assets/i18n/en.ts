@@ -197,6 +197,22 @@ export const en = {
   collapseHint: 'or press Esc',
   expandAll: 'Expand all',
   collapseAll: 'Collapse all',
+  stateStalled: 'Stalled',
+  statusInterrupted: 'Interrupted',
+  stalledHint:
+    'The last run is still marked as running, but its worker has stopped or restarted. The run will not finish on its own.',
+  markInterrupted: 'Mark as interrupted',
+  deleteRun: 'Delete run',
+  confirmInterruptTitle: 'Mark the run as interrupted?',
+  confirmInterruptMessage:
+    'The run of {task} started at {time} will be marked as interrupted. Use it when the worker died and the run will never finish.',
+  confirmDeleteRunTitle: 'Delete this run?',
+  confirmDeleteRunMessage: 'The run of {task} started at {time} will be removed from the history.',
+  runInterrupted: 'Run marked as interrupted',
+  runDeleted: 'Run deleted',
+  runNotFound: 'The run no longer exists',
+  runAlreadyFinished: 'The run has already finished',
+  delete: 'Delete',
 }
 
 export type TranslationKey = keyof typeof en

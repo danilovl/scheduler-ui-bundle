@@ -201,4 +201,20 @@ export const fr: TranslationMessages = {
   collapseHint: 'ou appuyez sur Échap',
   expandAll: 'Tout déplier',
   collapseAll: 'Tout replier',
+  stateStalled: 'Bloquée',
+  statusInterrupted: 'Interrompue',
+  stalledHint:
+    "La dernière exécution est toujours marquée comme en cours, mais son worker s'est arrêté ou a redémarré. Elle ne se terminera pas d'elle-même.",
+  markInterrupted: 'Marquer comme interrompue',
+  deleteRun: "Supprimer l'exécution",
+  confirmInterruptTitle: "Marquer l'exécution comme interrompue ?",
+  confirmInterruptMessage:
+    "L'exécution de {task} démarrée à {time} sera marquée comme interrompue. À utiliser quand le worker a planté et que l'exécution ne se terminera jamais.",
+  confirmDeleteRunTitle: 'Supprimer cette exécution ?',
+  confirmDeleteRunMessage: "L'exécution de {task} démarrée à {time} sera retirée de l'historique.",
+  runInterrupted: 'Exécution marquée comme interrompue',
+  runDeleted: 'Exécution supprimée',
+  runNotFound: "L'exécution n'existe plus",
+  runAlreadyFinished: "L'exécution est déjà terminée",
+  delete: 'Supprimer',
 }

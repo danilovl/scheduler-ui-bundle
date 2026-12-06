@@ -1,5 +1,5 @@
 import axios, { AxiosError } from 'axios'
-import type { Activity, AppConfig, History, Overview, RunResult } from '@/types'
+import type { Activity, AppConfig, History, Overview, RunRecord, RunResult } from '@/types'
 
 let apiPrefix = ''
 let csrfToken = ''
@@ -68,6 +68,24 @@ export async function runTask(scheduleName: string, taskId: string): Promise<Run
 
 export async function clearHistory(scheduleName: string, taskId: string): Promise<void> {
   await client.delete(`${taskUrl(scheduleName, taskId)}/history`, {
+    headers: { 'X-CSRF-Token': csrfToken },
+  })
+}
+
+function runUrl(scheduleName: string, taskId: string, runId: string): string {
+  return `${taskUrl(scheduleName, taskId)}/history/${encodeURIComponent(runId)}`
+}
+
+export async function interruptRun(scheduleName: string, taskId: string, runId: string): Promise<RunRecord> {
+  const response = await client.post<RunRecord>(`${runUrl(scheduleName, taskId, runId)}/interrupt`, null, {
+    headers: { 'X-CSRF-Token': csrfToken },
+  })
+
+  return response.data
+}
+
+export async function deleteRun(scheduleName: string, taskId: string, runId: string): Promise<void> {
+  await client.delete(runUrl(scheduleName, taskId, runId), {
     headers: { 'X-CSRF-Token': csrfToken },
   })
 }

@@ -201,4 +201,20 @@ export const pt: TranslationMessages = {
   collapseHint: 'ou pressione Esc',
   expandAll: 'Expandir tudo',
   collapseAll: 'Recolher tudo',
+  stateStalled: 'Travada',
+  statusInterrupted: 'Interrompida',
+  stalledHint:
+    'A última execução ainda está marcada como em andamento, mas o worker parou ou reiniciou. Ela não terminará sozinha.',
+  markInterrupted: 'Marcar como interrompida',
+  deleteRun: 'Excluir execução',
+  confirmInterruptTitle: 'Marcar a execução como interrompida?',
+  confirmInterruptMessage:
+    'A execução de {task} iniciada às {time} será marcada como interrompida. Use quando o worker caiu e a execução nunca terminará.',
+  confirmDeleteRunTitle: 'Excluir esta execução?',
+  confirmDeleteRunMessage: 'A execução de {task} iniciada às {time} será removida do histórico.',
+  runInterrupted: 'Execução marcada como interrompida',
+  runDeleted: 'Execução excluída',
+  runNotFound: 'A execução não existe mais',
+  runAlreadyFinished: 'A execução já terminou',
+  delete: 'Excluir',
 }
