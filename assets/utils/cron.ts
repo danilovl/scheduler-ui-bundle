@@ -18,7 +18,7 @@ const STEP = /^\*\/(\d+)$/
 function formatClock(hour: number, minute: number, locale: string): string {
   const date = new Date(2024, 0, 1, hour, minute)
 
-  return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(date)
+  return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date)
 }
 
 function weekdayName(day: number, locale: string): string {

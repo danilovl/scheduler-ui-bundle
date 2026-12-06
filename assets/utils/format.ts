@@ -21,7 +21,7 @@ export function formatDateTime(value: string | null, locale: string): string {
     return ''
   }
 
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'medium' }).format(time)
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'medium', hourCycle: 'h23' }).format(time)
 }
 
 export function formatTime(value: string | null, locale: string): string {
@@ -30,7 +30,7 @@ export function formatTime(value: string | null, locale: string): string {
     return ''
   }
 
-  return new Intl.DateTimeFormat(locale, { timeStyle: 'medium' }).format(time)
+  return new Intl.DateTimeFormat(locale, { timeStyle: 'medium', hourCycle: 'h23' }).format(time)
 }
 
 export function formatCompactDuration(totalSeconds: number): string {

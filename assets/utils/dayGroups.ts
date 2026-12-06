@@ -68,5 +68,5 @@ export function formatShortTime(value: string | null, locale: string): string {
     return ''
   }
 
-  return new Intl.DateTimeFormat(locale, { timeStyle: 'short' }).format(time)
+  return new Intl.DateTimeFormat(locale, { timeStyle: 'short', hourCycle: 'h23' }).format(time)
 }

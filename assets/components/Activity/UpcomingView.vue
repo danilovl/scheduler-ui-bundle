@@ -361,7 +361,7 @@ const nowPosition = computed(() => {
 })
 
 const nowLabel = computed(() => {
-  return new Intl.DateTimeFormat(currentLocale.value, { timeStyle: 'medium' }).format(now.value)
+  return new Intl.DateTimeFormat(currentLocale.value, { timeStyle: 'medium', hourCycle: 'h23' }).format(now.value)
 })
 
 function position(time: number): number {
@@ -406,7 +406,7 @@ const ticks = computed(() => {
   const stepMinutes = tickStepMinutes(store.activityHours)
   const stepHours = Math.max(1, stepMinutes / 60)
   const cursorStep = Math.min(stepMinutes, 60) * MINUTE_MS
-  const formatter = new Intl.DateTimeFormat(currentLocale.value, { timeStyle: 'short' })
+  const formatter = new Intl.DateTimeFormat(currentLocale.value, { timeStyle: 'short', hourCycle: 'h23' })
   const cursor = new Date(range.value.start)
   const flooredMinutes = stepMinutes < 60 ? Math.floor(cursor.getMinutes() / stepMinutes) * stepMinutes : 0
   cursor.setMinutes(flooredMinutes, 0, 0)
@@ -574,8 +574,8 @@ function chipLabel(value: string): string {
 
   const isSameDay = new Date(time).toDateString() === new Date().toDateString()
   const options: Intl.DateTimeFormatOptions = isSameDay
-    ? { timeStyle: 'short' }
-    : { weekday: 'short', hour: '2-digit', minute: '2-digit' }
+    ? { timeStyle: 'short', hourCycle: 'h23' }
+    : { weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }
 
   return new Intl.DateTimeFormat(currentLocale.value, options).format(time)
 }

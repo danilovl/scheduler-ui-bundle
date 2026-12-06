@@ -108,7 +108,9 @@ const updatedLabel = computed(() => {
     return ''
   }
 
-  const time = new Intl.DateTimeFormat(currentLocale.value, { timeStyle: 'medium' }).format(store.lastLoadedAt)
+  const time = new Intl.DateTimeFormat(currentLocale.value, { timeStyle: 'medium', hourCycle: 'h23' }).format(
+    store.lastLoadedAt,
+  )
 
   return t('updatedAt', { time })
 })
